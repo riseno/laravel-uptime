@@ -1,6 +1,6 @@
 [package]
 name = "laravel-uptime"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Uptime tracking and a status page for Laravel Rust: probes, incidents, maintenance windows, uptime history, badges and a feed."
@@ -18,7 +18,7 @@ features = ["laravel/database-sqlite", "spatie-health"]
 
 [features]
 default = ["database"]
-# The `uptime_*` tables and `DatabaseStore`, the default store. laravel-rust 0.2.0's `database`
+# The `uptime_*` tables and `DatabaseStore`, the default store. laravel-rust 0.3.0's `database`
 # builds only with a driver, which the application enables, such as `database-postgres`, and the
 # tests' dev-dependency does with `database-sqlite`.
 database = ["laravel/database"]
@@ -26,8 +26,8 @@ database = ["laravel/database"]
 spatie-health = ["dep:spatie-laravel-health"]
 
 [dependencies]
-laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false }
-spatie-laravel-health = { version = "0.1.6", optional = true }
+laravel = { package = "laravel-rust", version = "=0.3.0", default-features = false }
+spatie-laravel-health = { version = "0.1.7", optional = true }
 # The rest are already in laravel-rust's dependency tree. `tokio-rustls`, `rustls` with the
 # crypto provider Laravel installs, and the system's roots from `rustls-native-certs` read a
 # certificate's expiry; `async-trait` makes `Probe` and `Store` trait objects; `subtle` compares
@@ -46,7 +46,7 @@ tracing = "0.1"
 
 [dev-dependencies]
 # SQLite for the store's tests, and MiniJinja, which the application provides, for the page.
-laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false, features = ["database-sqlite", "minijinja"] }
+laravel = { package = "laravel-rust", version = "=0.3.0", default-features = false, features = ["database-sqlite", "minijinja"] }
 # Test certificates for the TLS probe, made at run time so no private key sits in the repository.
 rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time", "io-util"] }

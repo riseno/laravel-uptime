@@ -2,11 +2,13 @@
 
 Uptime tracking and a status page for [Laravel Rust](https://laravel.com/rust): probes that the scheduler runs at each component's interval, status rules that don't flap, every check stored and rolled up into daily uptime, incidents that open on an outage and resolve on recovery, maintenance windows, notifications by mail and Slack, a JSON summary, an Atom feed, SVG badges, and a default status page that your app overrides with views of its own.
 
-Requires Rust 1.99 or newer and `laravel-rust` 0.2.0:
+Requires Rust 1.99 or newer and `laravel-rust` 0.3.0:
 
 ```toml
-laravel-uptime = "0.1"
+laravel-uptime = "0.2"
 ```
+
+For `laravel-rust` 0.2, use `laravel-uptime = "0.1"`.
 
 Register the provider in `src/app.rs`, with your components:
 
@@ -362,7 +364,7 @@ The `database` feature, on by default, keeps everything in the app's default dat
 | `uptime_incidents`, `uptime_incident_updates` | Incidents and their timelines |
 | `uptime_maintenances` | Maintenance windows |
 
-`uptime:prune`, which the provider schedules daily, deletes the checks older than `UPTIME_RETENTION_DAYS`, 30 by default. The daily rollups stay, so the 90-day uptime and bars outlive the checks; keep at least a day so the 24-hour uptime has its checks. laravel-rust 0.2.0's `database` feature builds only with a driver, which your app enables, such as `database-postgres`.
+`uptime:prune`, which the provider schedules daily, deletes the checks older than `UPTIME_RETENTION_DAYS`, 30 by default. The daily rollups stay, so the 90-day uptime and bars outlive the checks; keep at least a day so the 24-hour uptime has its checks. laravel-rust 0.3.0's `database` feature builds only with a driver, which your app enables, such as `database-postgres`.
 
 Without the `database` feature, the store is `MemoryStore`, which keeps everything in the process until it stops. `schedule:run` is a process of its own, so run the checks in the server's process instead, from a [tick](https://laravel.com/rust/docs/tasks#ticks):
 
