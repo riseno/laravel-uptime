@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # A dozen test binaries and the doctests, for two feature sets, each link all of Laravel. With
+  # debug info they fill the runner's disk, and the linker dies with a bus error.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
 jobs:
   check:
     runs-on: ubuntu-latest
