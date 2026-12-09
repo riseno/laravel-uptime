@@ -5,7 +5,7 @@ Uptime tracking and a status page for [Laravel Rust](https://laravel.com/rust): 
 Requires Rust 1.99 or newer and `laravel-rust` 0.2.0:
 
 ```toml
-laravel-uptime = { git = "https://github.com/riseno/laravel-uptime" }
+laravel-uptime = "0.1"
 ```
 
 Register the provider in `src/app.rs`, with your components:

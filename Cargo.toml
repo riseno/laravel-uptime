@@ -9,7 +9,6 @@ readme = "README.md"
 repository = "https://github.com/riseno/laravel-uptime"
 keywords = ["laravel", "uptime", "status-page", "monitoring", "incidents"]
 categories = ["web-programming", "development-tools"]
-publish = false
 # Git already leaves the first two out; the README's screenshots needn't ship in the crate.
 exclude = [".env", "*.sqlite*", "docs/screenshots"]
 
