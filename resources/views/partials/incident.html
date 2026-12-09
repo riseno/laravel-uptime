@@ -1,0 +1,23 @@
+<article class="uptime-incident" id="incident-{{ incident.id }}" data-status="{{ incident.impact }}" data-state="{{ incident.status }}">
+    <header class="uptime-incident__head">
+        <p class="uptime-incident__state">
+            <span class="uptime-lamp" data-status="{{ "operational" if incident.status == "resolved" else incident.impact }}" aria-hidden="true"></span>
+            <span>{{ incident.status_label }}</span>
+        </p>
+        <div>
+            <h3 class="uptime-incident__title"><a href="#incident-{{ incident.id }}">{{ incident.title }}</a></h3>
+            <p class="uptime-incident__meta">
+                {%- if incident.impact != "operational" %}{{ incident.impact_label }}{% if incident.components %} · {% endif %}{% endif %}
+                {%- if incident.components %}Affects {{ incident.components|join(", ") }}{% endif %}
+            </p>
+        </div>
+    </header>
+    <ol class="uptime-timeline">
+        {%- for update in incident.updates %}
+        <li class="uptime-timeline__entry">
+            <time datetime="{{ update.created_at }}">{{ update.created_at|date("%b %-d, %H:%M UTC") }}</time>
+            <p><strong>{{ update.status_label }}.</strong> {{ update.message }}</p>
+        </li>
+        {%- endfor %}
+    </ol>
+</article>

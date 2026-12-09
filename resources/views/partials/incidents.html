@@ -1,0 +1,8 @@
+<section class="uptime-section" aria-labelledby="uptime-history">
+    <h2 class="uptime-section__title" id="uptime-history">Past incidents</h2>
+    {%- for incident in incidents.recent %}
+    {% include "uptime::partials.incident" %}
+    {%- else %}
+    <p class="uptime-empty">No incidents in the last {{ incidents.days }} days.</p>
+    {%- endfor %}
+</section>

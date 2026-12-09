@@ -1,0 +1,61 @@
+{#-
+  laravel-uptime's page shell. Override it at resources/views/vendor/uptime/layout.html to wrap
+  the page in your own header and footer, or override page.html to replace the content and keep
+  this shell with {% extends "uptime::layout" %}.
+
+  THESIS: the status page as a ruled watch log. Every component is a ruled line with its 90-day
+  record; every incident is an entry with its times in the margin. It refuses the category's
+  green pill on floating white cards.
+  OWN-WORLD: a neutral ground any host can sit next to, hairline seams instead of shadows, a
+  margin column for state and time, tabular figures right against the margin, and reserved
+  status inks that appear nowhere but on status.
+  STORY: the visitor reads the answer first, sees which component is affected and what's being
+  done, and leaves; quiet when fine, loud only when not.
+  FIRST VIEWPORT: the answer as one field across the measure, then the ledger of components.
+  FORM: a log ledger, fourth on the list (seed 19029cf7).
+-#}
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{% block title %}{{ status.heading }} · {{ title }}{% endblock %}</title>
+    {%- if description %}
+    <meta name="description" content="{{ description }}">
+    {%- endif %}
+    <link rel="stylesheet" href="{{ vendor_asset("uptime", "uptime.css") }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ title }}: incidents" href="{{ links.feed }}">
+    <link rel="alternate" type="application/json" title="{{ title }}: JSON" href="{{ links.json }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="uptime">
+    <div class="uptime-page">
+        {% block header %}
+        <header class="uptime-header">
+            <h1 class="uptime-header__title"><a href="{{ links.page }}">{{ title }}</a></h1>
+            {%- if description %}
+            <p class="uptime-header__description">{{ description }}</p>
+            {%- endif %}
+        </header>
+        {% endblock %}
+
+        <main class="uptime-main">
+            {% block content %}{% endblock %}
+        </main>
+
+        {% block footer %}
+        <footer class="uptime-footer">
+            <p>
+                Updated <time datetime="{{ updated_at }}">{{ updated_at|date("%b %-d, %Y at %H:%M UTC") }}</time>
+            </p>
+            <ul class="uptime-footer__links">
+                <li><a href="{{ links.feed }}">Incident feed</a></li>
+                <li><a href="{{ links.json }}">JSON</a></li>
+                <li><a href="{{ links.badge }}">Badge</a></li>
+            </ul>
+        </footer>
+        {% endblock %}
+    </div>
+</body>
+</html>

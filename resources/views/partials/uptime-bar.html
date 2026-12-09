@@ -1,0 +1,22 @@
+<div class="uptime-bar">
+    <ol class="uptime-days" aria-label="{{ component.name }}, day by day">
+        {%- for day in component.days %}
+        <li class="uptime-day" data-status="{{ day.status }}" tabindex="-1">
+            <span class="uptime-tip">
+                <time class="uptime-tip__date" datetime="{{ day.date }}">{{ day.date|date("%a, %b %-d, %Y") }}</time>
+                <span class="uptime-tip__status">{{ day.label }}{% if day.uptime %}, {{ day.uptime }} uptime{% endif %}</span>
+                {%- if day.failed %}
+                <span class="uptime-tip__line">{{ day.failed }} failed {{ "check" if day.failed == 1 else "checks" }}</span>
+                {%- endif %}
+                {%- for title in day.incidents %}
+                <span class="uptime-tip__line uptime-tip__incident">{{ title }}</span>
+                {%- endfor %}
+            </span>
+        </li>
+        {%- endfor %}
+    </ol>
+    <p class="uptime-bar__axis" aria-hidden="true">
+        <span class="uptime-bar__start" data-long="90 days ago" data-short="30 days ago"></span>
+        <span>Today</span>
+    </p>
+</div>

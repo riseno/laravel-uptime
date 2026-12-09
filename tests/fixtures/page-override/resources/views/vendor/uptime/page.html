@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>{{ title }}</title></head>
+<body>
+    <h1 class="acme-status">{{ status.heading }}</h1>
+    <ul>
+        {%- for group in groups %}{% for component in group.components %}
+        <li>{{ component.name }}: {{ component.label }}, {{ component.uptime.quarter }} over 90 days</li>
+        {%- endfor %}{% endfor %}
+    </ul>
+</body>
+</html>

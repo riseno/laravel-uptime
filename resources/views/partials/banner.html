@@ -1,0 +1,16 @@
+<section class="uptime-banner" data-status="{{ status.key }}" aria-labelledby="uptime-status">
+    <p class="uptime-banner__margin">
+        <span class="uptime-lamp" data-status="{{ status.key }}" aria-hidden="true"></span>
+        <time datetime="{{ updated_at }}">As of {{ updated_at|date("%H:%M UTC") }}</time>
+    </p>
+    <div class="uptime-banner__body">
+        <h2 class="uptime-banner__heading" id="uptime-status">{{ status.heading }}</h2>
+        <p class="uptime-banner__detail">
+            {%- if status.affected == 0 %}
+            {%- if status.total == 1 %}The one component we watch is working normally.{% else %}All {{ status.total }} components we watch are working normally.{% endif %}
+            {%- else %}
+            {{ status.affected }} of {{ status.total }} {{ "component" if status.total == 1 else "components" }} affected.
+            {%- endif %}
+        </p>
+    </div>
+</section>

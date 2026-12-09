@@ -1,0 +1,681 @@
+/*
+ * laravel-uptime's status page: a ruled watch log. Every component is a ruled line with its
+ * 90-day record, every incident an entry with its times in the margin.
+ *
+ * Override the whole file at public/vendor/uptime/uptime.css, or keep it and change the
+ * --uptime-* properties on .uptime from a stylesheet of your own. Status colours are reserved:
+ * they appear only where they say something about a status.
+ */
+
+.uptime {
+    color-scheme: light dark;
+
+    --uptime-ground: light-dark(#f7f7f8, #101216);
+    --uptime-raised: light-dark(#ffffff, #171a1f);
+    --uptime-ink: light-dark(#15171c, #eceef2);
+    --uptime-muted: light-dark(#5a606c, #9aa0ab);
+    --uptime-rule: light-dark(#e2e4e8, #252930);
+    --uptime-rule-strong: light-dark(#c8ccd3, #383d46);
+    --uptime-focus: light-dark(#1f5fd1, #82adff);
+    --uptime-tip-ground: light-dark(#15171c, #eceef2);
+    --uptime-tip-ink: light-dark(#f7f7f8, #15171c);
+
+    /* Each status has an ink, for lamps and bars on the ground, and a fill with the text it
+       carries, for the banner when something is wrong. */
+    --uptime-operational: light-dark(#1b7a43, #45c27c);
+    --uptime-maintenance: light-dark(#2c62c6, #78a3f3);
+    --uptime-degraded: light-dark(#b07400, #e6ae42);
+    --uptime-partial: light-dark(#b64d0c, #f08c4e);
+    --uptime-major: light-dark(#c02d2a, #f2706b);
+    --uptime-none: light-dark(#d5d8de, #2c3038);
+
+    --uptime-margin: 10.5rem;
+    --uptime-gap: clamp(1rem, 2.5vw, 1.75rem);
+    --uptime-radius: 6px;
+    --uptime-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    margin: 0;
+    background: var(--uptime-ground);
+    color: var(--uptime-ink);
+    font: 400 1rem/1.55 var(--uptime-font);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="light"] .uptime,
+.uptime[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] .uptime,
+.uptime[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Status inks, by the names the page's data uses. */
+.uptime [data-status="operational"] { --ink: var(--uptime-operational); }
+.uptime [data-status="under_maintenance"] { --ink: var(--uptime-maintenance); }
+.uptime [data-status="degraded_performance"] { --ink: var(--uptime-degraded); }
+.uptime [data-status="partial_outage"] { --ink: var(--uptime-partial); }
+.uptime [data-status="major_outage"] { --ink: var(--uptime-major); }
+.uptime [data-status="none"] { --ink: var(--uptime-none); }
+
+.uptime *,
+.uptime *::before,
+.uptime *::after {
+    box-sizing: border-box;
+}
+
+.uptime ::selection {
+    background: color-mix(in oklab, var(--uptime-focus) 28%, transparent);
+    color: inherit;
+}
+
+.uptime a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--uptime-rule-strong);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 160ms ease-out;
+}
+
+.uptime a:hover {
+    text-decoration-color: currentColor;
+}
+
+.uptime :focus-visible {
+    outline: 2px solid var(--uptime-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.uptime h1,
+.uptime h2,
+.uptime h3,
+.uptime h4,
+.uptime p,
+.uptime ol,
+.uptime ul,
+.uptime dl,
+.uptime dd {
+    margin: 0;
+}
+
+.uptime ol,
+.uptime ul {
+    padding: 0;
+    list-style: none;
+}
+
+/* The page */
+
+.uptime-page {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.uptime-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.uptime-header__title {
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.uptime-header__title a {
+    text-decoration: none;
+}
+
+.uptime-header__description {
+    color: var(--uptime-muted);
+}
+
+.uptime-main {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+/* The ledger: a margin for state and time, a column for what happened. */
+
+.uptime-banner,
+.uptime-component,
+.uptime-incident__head,
+.uptime-timeline__entry,
+.uptime-maintenance {
+    display: grid;
+    grid-template-columns: var(--uptime-margin) minmax(0, 1fr);
+    column-gap: var(--uptime-gap);
+}
+
+.uptime-section {
+    display: grid;
+    gap: 0;
+}
+
+.uptime-section__title {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--uptime-rule-strong);
+}
+
+.uptime-empty {
+    padding: 1.125rem 0;
+    color: var(--uptime-muted);
+}
+
+/* Lamps: every status has a shape as well as a colour. */
+
+.uptime-lamp {
+    display: inline-block;
+    flex: none;
+    width: 0.6875rem;
+    height: 0.6875rem;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.uptime-lamp[data-status="under_maintenance"] {
+    background: transparent;
+    border: 2px solid var(--ink);
+}
+
+.uptime-lamp[data-status="degraded_performance"] {
+    border-radius: 1px;
+    rotate: 45deg;
+    scale: 0.86;
+}
+
+.uptime-lamp[data-status="partial_outage"] {
+    border: 2px solid var(--ink);
+    background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+}
+
+.uptime-lamp[data-status="major_outage"] {
+    border-radius: 0;
+    clip-path: polygon(50% 4%, 100% 92%, 0 92%);
+    scale: 1.2;
+}
+
+/* The banner: quiet when every component works, a field of the status's colour when not. */
+
+.uptime-banner {
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 1.875rem) clamp(1rem, 3vw, 1.75rem);
+    background: var(--uptime-raised);
+    border: 1px solid var(--uptime-rule);
+    border-radius: var(--uptime-radius);
+}
+
+.uptime-banner__margin {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--uptime-muted);
+}
+
+.uptime-banner__margin .uptime-lamp {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.uptime-banner__heading {
+    font-size: clamp(1.625rem, 3.6vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.uptime-banner__detail {
+    margin-top: 0.375rem;
+    color: var(--uptime-muted);
+}
+
+.uptime-banner:not([data-status="operational"]) {
+    --uptime-muted: color-mix(in oklab, var(--on-fill) 82%, transparent);
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--on-fill);
+}
+
+.uptime-banner:not([data-status="operational"]) .uptime-lamp {
+    --ink: var(--on-fill);
+}
+
+.uptime-banner[data-status="under_maintenance"] { --fill: #2c62c6; --on-fill: #ffffff; }
+.uptime-banner[data-status="degraded_performance"] { --fill: #efb13e; --on-fill: #1b1404; }
+.uptime-banner[data-status="partial_outage"] { --fill: #b64d0c; --on-fill: #ffffff; }
+.uptime-banner[data-status="major_outage"] { --fill: #bd2b28; --on-fill: #ffffff; }
+
+/* Components */
+
+.uptime-group + .uptime-group {
+    margin-top: 1.5rem;
+}
+
+.uptime-group__title {
+    padding: 1rem 0 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--uptime-muted);
+}
+
+.uptime-component {
+    padding: 1.125rem 0 1.25rem;
+    border-bottom: 1px solid var(--uptime-rule);
+}
+
+.uptime-component__state,
+.uptime-incident__state,
+.uptime-maintenance__state {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-self: start;
+    align-items: start;
+    gap: 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+    line-height: 1.5;
+}
+
+/* Centred on the first line of the label: (1.5 × 0.875rem − 0.6875rem) / 2. */
+.uptime-component__state .uptime-lamp,
+.uptime-incident__state .uptime-lamp,
+.uptime-maintenance__state .uptime-lamp {
+    margin-top: 0.3125rem;
+}
+
+.uptime-maintenance__state {
+    font-weight: 450;
+    color: var(--uptime-muted);
+}
+
+.uptime-maintenance__state > :last-child {
+    grid-column: 2;
+}
+
+.uptime-component[data-status="operational"] .uptime-component__state {
+    color: var(--uptime-muted);
+    font-weight: 450;
+}
+
+.uptime-component__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+}
+
+.uptime-component__name {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+}
+
+.uptime-component__description {
+    max-width: 62ch;
+    margin-top: 0.125rem;
+    color: var(--uptime-muted);
+    font-size: 0.9375rem;
+}
+
+.uptime-figures {
+    display: flex;
+    gap: 1.125rem;
+    font-size: 0.8125rem;
+}
+
+.uptime-figures div {
+    display: flex;
+    gap: 0.375rem;
+    align-items: baseline;
+}
+
+.uptime-figures dt {
+    color: var(--uptime-muted);
+}
+
+.uptime-figures dd {
+    min-width: 3.75em;
+    text-align: right;
+    font-weight: 600;
+}
+
+/* The 90-day record: one cell a day, each with its tooltip on hover or tap. */
+
+.uptime-bar {
+    margin-top: 0.875rem;
+}
+
+.uptime-days {
+    display: flex;
+    gap: 2px;
+    height: 2.125rem;
+}
+
+.uptime-day {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 1.5px;
+    background: var(--ink);
+    outline: none;
+    cursor: default;
+    transition: filter 120ms ease-out, translate 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.uptime-day[data-status="operational"] {
+    background: color-mix(in oklab, var(--ink) 52%, var(--uptime-ground));
+}
+
+.uptime-day[data-status="none"] {
+    background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 4px);
+}
+
+.uptime-day[data-status="under_maintenance"] {
+    background: repeating-linear-gradient(135deg, var(--ink) 0 3px, color-mix(in oklab, var(--ink) 45%, var(--uptime-ground)) 3px 6px);
+}
+
+.uptime-day:hover,
+.uptime-day:focus {
+    filter: brightness(0.86) saturate(1.15);
+    translate: 0 -2px;
+}
+
+.uptime-tip {
+    position: absolute;
+    bottom: calc(100% + 0.625rem);
+    left: 50%;
+    z-index: 3;
+    display: grid;
+    gap: 0.125rem;
+    width: max-content;
+    max-width: 17rem;
+    padding: 0.5625rem 0.75rem 0.625rem;
+    border-radius: var(--uptime-radius);
+    background: var(--uptime-tip-ground);
+    color: var(--uptime-tip-ink);
+    box-shadow: 0 10px 28px -8px rgb(0 0 0 / 0.38), 0 2px 6px -2px rgb(0 0 0 / 0.2);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    opacity: 0;
+    translate: -50% 0.375rem;
+    pointer-events: none;
+    transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.uptime-tip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 0.625rem;
+    height: 0.3125rem;
+    translate: -50% 0;
+    background: var(--uptime-tip-ground);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.uptime-day:nth-child(-n + 12) .uptime-tip {
+    left: -2px;
+    translate: 0 0.375rem;
+}
+
+.uptime-day:nth-child(-n + 12) .uptime-tip::after {
+    left: 0.375rem;
+    translate: 0 0;
+}
+
+.uptime-day:nth-last-child(-n + 12) .uptime-tip {
+    left: auto;
+    right: -2px;
+    translate: 0 0.375rem;
+}
+
+.uptime-day:nth-last-child(-n + 12) .uptime-tip::after {
+    left: auto;
+    right: 0.375rem;
+    translate: 0 0;
+}
+
+.uptime-day:hover .uptime-tip,
+.uptime-day:focus .uptime-tip {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+.uptime-day:nth-child(-n + 12):hover .uptime-tip,
+.uptime-day:nth-child(-n + 12):focus .uptime-tip,
+.uptime-day:nth-last-child(-n + 12):hover .uptime-tip,
+.uptime-day:nth-last-child(-n + 12):focus .uptime-tip {
+    translate: 0 0;
+}
+
+.uptime-tip__date {
+    font-weight: 650;
+}
+
+.uptime-tip__incident::before {
+    content: "";
+    display: inline-block;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin-right: 0.4375rem;
+    border-radius: 1px;
+    background: currentColor;
+    rotate: 45deg;
+    translate: 0 -0.0625rem;
+}
+
+.uptime-bar__axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.375rem;
+    color: var(--uptime-muted);
+    font-size: 0.75rem;
+}
+
+.uptime-bar__start::before {
+    content: attr(data-long);
+}
+
+/* Incidents and maintenance: a heading row, then the timeline, times in the margin. */
+
+.uptime-incident,
+.uptime-maintenance {
+    padding: 1.125rem 0 1.25rem;
+    border-bottom: 1px solid var(--uptime-rule);
+}
+
+.uptime-incident__title,
+.uptime-maintenance__title {
+    font-size: 1rem;
+    font-weight: 650;
+    text-wrap: balance;
+}
+
+.uptime-incident__title a {
+    text-decoration: none;
+}
+
+.uptime-incident__title a:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+}
+
+.uptime-incident__meta,
+.uptime-maintenance__meta {
+    margin-top: 0.125rem;
+    color: var(--uptime-muted);
+    font-size: 0.875rem;
+}
+
+.uptime-maintenance__message {
+    max-width: 68ch;
+    margin-top: 0.5rem;
+}
+
+.uptime-timeline {
+    margin-top: 0.75rem;
+}
+
+.uptime-timeline__entry {
+    padding: 0.375rem 0;
+}
+
+.uptime-timeline__entry time {
+    padding-top: 0.0625rem;
+    color: var(--uptime-muted);
+    font-size: 0.8125rem;
+}
+
+.uptime-timeline__entry p {
+    max-width: 68ch;
+    font-size: 0.9375rem;
+}
+
+/* What's happening now sits on a tint of its status, so it reads before the ledger. */
+
+.uptime-now .uptime-incident,
+.uptime-now .uptime-maintenance {
+    margin-top: 0.75rem;
+    padding: 1rem clamp(0.875rem, 2.5vw, 1.25rem) 1.125rem;
+    border: 1px solid color-mix(in oklab, var(--ink) 38%, var(--uptime-rule));
+    border-radius: var(--uptime-radius);
+    background: color-mix(in oklab, var(--ink) 7%, var(--uptime-raised));
+}
+
+/* Footer */
+
+.uptime-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--uptime-rule);
+    color: var(--uptime-muted);
+    font-size: 0.8125rem;
+}
+
+.uptime-footer__links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+/* Narrow screens: the margin moves above its line, and the record keeps its last 30 days. */
+
+@media (max-width: 40rem) {
+    .uptime-banner,
+    .uptime-component,
+    .uptime-incident__head,
+    .uptime-maintenance {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.375rem;
+    }
+
+    .uptime-timeline__entry {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .uptime-banner__margin {
+        order: 1;
+        margin-top: 0.5rem;
+    }
+
+    .uptime-banner__margin .uptime-lamp {
+        display: none;
+    }
+
+    .uptime-component__head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .uptime-figures {
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 0.25rem;
+    }
+
+    .uptime-figures dd {
+        min-width: 0;
+    }
+
+    .uptime-days {
+        gap: 2px;
+        height: 2.5rem;
+    }
+
+    .uptime-day:nth-child(-n + 60) {
+        display: none;
+    }
+
+    .uptime-day:nth-child(n + 61):nth-child(-n + 66) .uptime-tip {
+        left: -2px;
+        translate: 0 0.375rem;
+    }
+
+    .uptime-day:nth-child(n + 61):nth-child(-n + 66) .uptime-tip::after {
+        left: 0.375rem;
+        translate: 0 0;
+    }
+
+    .uptime-day:nth-child(n + 61):nth-child(-n + 66):hover .uptime-tip,
+    .uptime-day:nth-child(n + 61):nth-child(-n + 66):focus .uptime-tip {
+        translate: 0 0;
+    }
+
+    .uptime-bar__start::before {
+        content: attr(data-short);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uptime *,
+    .uptime *::before,
+    .uptime *::after {
+        transition-duration: 0ms !important;
+    }
+
+    .uptime-day:hover,
+    .uptime-day:focus {
+        translate: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .uptime-day,
+    .uptime-lamp {
+        forced-color-adjust: none;
+    }
+
+    .uptime-banner {
+        border: 1px solid CanvasText;
+    }
+}
+
+@media print {
+    .uptime {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .uptime-tip {
+        display: none;
+    }
+}

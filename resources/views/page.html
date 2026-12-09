@@ -1,0 +1,46 @@
+{% extends "uptime::layout" %}
+
+{% block content %}
+    {% include "uptime::partials.banner" %}
+
+    {%- if maintenances.active or incidents.active %}
+    <section class="uptime-section uptime-now" aria-labelledby="uptime-now">
+        <h2 class="uptime-section__title" id="uptime-now">Happening now</h2>
+        {%- for maintenance in maintenances.active %}
+        {% include "uptime::partials.maintenance" %}
+        {%- endfor %}
+        {%- for incident in incidents.active %}
+        {% include "uptime::partials.incident" %}
+        {%- endfor %}
+    </section>
+    {%- endif %}
+
+    <section class="uptime-section" aria-labelledby="uptime-components">
+        <h2 class="uptime-section__title" id="uptime-components">Components</h2>
+        {%- for group in groups %}
+        <div class="uptime-group">
+            {%- if group.name %}
+            <h3 class="uptime-group__title">{{ group.name }}</h3>
+            {%- endif %}
+            <ul class="uptime-components">
+                {%- for component in group.components %}
+                {% include "uptime::partials.component" %}
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- else %}
+        <p class="uptime-empty">No components are set up yet.</p>
+        {%- endfor %}
+    </section>
+
+    {%- if maintenances.upcoming %}
+    <section class="uptime-section" aria-labelledby="uptime-maintenance">
+        <h2 class="uptime-section__title" id="uptime-maintenance">Scheduled maintenance</h2>
+        {%- for maintenance in maintenances.upcoming %}
+        {% include "uptime::partials.maintenance" %}
+        {%- endfor %}
+    </section>
+    {%- endif %}
+
+    {% include "uptime::partials.incidents" %}
+{% endblock %}

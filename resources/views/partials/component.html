@@ -1,0 +1,22 @@
+<li class="uptime-component" data-status="{{ component.status }}" id="component-{{ component.slug }}">
+    <p class="uptime-component__state">
+        <span class="uptime-lamp" data-status="{{ component.status }}" aria-hidden="true"></span>
+        <span>{{ component.label }}</span>
+    </p>
+    <div class="uptime-component__body">
+        <div class="uptime-component__head">
+            {%- set level = 4 if (group is defined and group.name) else 3 %}
+            <h{{ level }} class="uptime-component__name">{{ component.name }}</h{{ level }}>
+            <dl class="uptime-figures">
+                <div><dt>24h</dt><dd>{{ component.uptime.day }}</dd></div>
+                <div><dt>7d</dt><dd>{{ component.uptime.week }}</dd></div>
+                <div><dt>30d</dt><dd>{{ component.uptime.month }}</dd></div>
+                <div><dt>90d</dt><dd>{{ component.uptime.quarter }}</dd></div>
+            </dl>
+        </div>
+        {%- if component.description %}
+        <p class="uptime-component__description">{{ component.description }}</p>
+        {%- endif %}
+        {% include "uptime::partials.uptime-bar" %}
+    </div>
+</li>

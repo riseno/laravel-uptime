@@ -1,0 +1,14 @@
+<article class="uptime-maintenance" id="maintenance-{{ maintenance.id }}" data-status="under_maintenance">
+    <p class="uptime-maintenance__state">
+        <span class="uptime-lamp" data-status="under_maintenance" aria-hidden="true"></span>
+        <time datetime="{{ maintenance.starts_at }}">{{ maintenance.starts_at|date("%b %-d, %H:%M") }}</time>
+        <span>to <time datetime="{{ maintenance.ends_at }}">{{ maintenance.ends_at|date("%H:%M UTC" if (maintenance.ends_at|date("%F")) == (maintenance.starts_at|date("%F")) else "%b %-d, %H:%M UTC") }}</time></span>
+    </p>
+    <div class="uptime-maintenance__body">
+        <h3 class="uptime-maintenance__title">{{ maintenance.title }}</h3>
+        <p class="uptime-maintenance__meta">Affects {{ maintenance.components|join(", ") }}</p>
+        {%- if maintenance.message %}
+        <p class="uptime-maintenance__message">{{ maintenance.message }}</p>
+        {%- endif %}
+    </div>
+</article>
