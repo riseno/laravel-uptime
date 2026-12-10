@@ -1,6 +1,6 @@
 [package]
 name = "laravel-uptime"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Uptime tracking and a status page for Laravel Rust: probes, incidents, maintenance windows, uptime history, badges and a feed."
