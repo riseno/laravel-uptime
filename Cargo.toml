@@ -7,6 +7,7 @@ description = "Uptime tracking and a status page for Laravel Rust: probes, incid
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/riseno/laravel-uptime"
+homepage = "https://packages.atomesh.io/packages/laravel-uptime"
 keywords = ["laravel", "uptime", "status-page", "monitoring", "incidents"]
 categories = ["web-programming", "development-tools"]
 # Git already leaves the first two out; the README's screenshots needn't ship in the crate.
