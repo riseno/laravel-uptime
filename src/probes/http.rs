@@ -5,7 +5,7 @@ use laravel::http::Method;
 use laravel::http::client;
 use laravel::time::ExactDuration;
 
-use crate::probe::elapsed;
+use crate::probes::probe::elapsed;
 use crate::{Outcome, Probe};
 
 /// Checks a URL with Laravel's HTTP client, so `client::fake()` answers it in tests.

@@ -5,10 +5,10 @@ use std::time::Duration;
 use futures_util::future::join_all;
 use laravel::time::{Timestamp, ToSpan};
 
-use crate::component::Target;
 use crate::history::{self, Uptimes};
-use crate::probe::elapsed;
-use crate::store::day_of;
+use crate::models::component::Target;
+use crate::probes::probe::elapsed;
+use crate::stores::store::day_of;
 use crate::{
     CheckResult, Component, ComponentState, Incident, IncidentStatus, IncidentUpdated, Maintenance,
     NewIncident, NewMaintenance, NewUpdate, Outcome, Status, StatusChanged, Store, UptimeConfig,

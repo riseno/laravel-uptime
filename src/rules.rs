@@ -1,7 +1,7 @@
 //! How a component's status follows its checks, without flapping.
 
 use crate::Status;
-use crate::probe::{Outcome, Verdict};
+use crate::probes::probe::{Outcome, Verdict};
 
 /// What one check of a component says, from its targets' outcomes: a major outage when every
 /// target is down, a partial outage when some are, degraded when any is slow or warns.

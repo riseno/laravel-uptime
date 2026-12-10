@@ -6,7 +6,7 @@ use serde::de::DeserializeOwned;
 use serde_json::json;
 use subtle::ConstantTimeEq;
 
-use crate::page::heading;
+use crate::http::page::heading;
 use crate::uptime::page_url;
 use crate::{Incident, Maintenance, NewIncident, NewMaintenance, NewUpdate, Uptime, UptimeConfig};
 

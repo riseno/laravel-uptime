@@ -8,8 +8,8 @@ use laravel::foundation::ServiceProvider;
 use laravel::http::{IntoMiddleware, MiddlewareGroup};
 use laravel::schedule::Task;
 
-use crate::commands::{CheckCommand, IncidentCommand, MaintenanceCommand, PruneCommand};
-use crate::publish::{ASSETS, PublishCommand, VIEWS};
+use crate::console::commands::{CheckCommand, IncidentCommand, MaintenanceCommand, PruneCommand};
+use crate::console::publish::{ASSETS, PublishCommand, VIEWS};
 use crate::{Component, IncidentUpdated, StatusChanged, Store, Uptime, UptimeConfig, notify};
 
 /// Registers the components, the [`Uptime`] service, the page and its routes, the views and the
@@ -168,7 +168,7 @@ impl ServiceProvider for UptimeServiceProvider {
         });
 
         #[cfg(feature = "database")]
-        app.migrations().add(crate::database::migrations());
+        app.migrations().add(crate::stores::database::migrations());
     }
 
     async fn boot(&self, app: &Container) -> laravel::Result<()> {

@@ -2,7 +2,7 @@ use laravel::container::Inject;
 use laravel::http::{IntoResponse, Response};
 use laravel::routing::Params;
 
-use crate::feed::escape;
+use crate::http::feed::escape;
 use crate::{Status, Uptime};
 
 /// `GET {UPTIME_PATH}/badge.svg`: a badge of the overall status, as in `status | operational`.

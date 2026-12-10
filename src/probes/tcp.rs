@@ -4,7 +4,7 @@ use async_trait::async_trait;
 use laravel::time::ExactDuration;
 use tokio::net::TcpStream;
 
-use crate::probe::elapsed;
+use crate::probes::probe::elapsed;
 use crate::{Outcome, Probe};
 
 /// Checks that a TCP port accepts connections, such as a database's or a mail server's.

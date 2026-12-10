@@ -104,8 +104,8 @@ pub(crate) fn bars(
 
 /// Whether the incident was open at some point of the UTC day.
 fn open_on(incident: &Incident, date: Date) -> bool {
-    let opened = crate::store::day_of(incident.created_at);
-    let resolved = incident.resolved_at.map(crate::store::day_of);
+    let opened = crate::stores::store::day_of(incident.created_at);
+    let resolved = incident.resolved_at.map(crate::stores::store::day_of);
     opened <= date && resolved.is_none_or(|resolved| resolved >= date)
 }
 

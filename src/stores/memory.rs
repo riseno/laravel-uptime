@@ -5,7 +5,7 @@ use async_trait::async_trait;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 
-use crate::store::day_of;
+use crate::stores::store::day_of;
 use crate::{
     CheckResult, ComponentState, Day, Incident, IncidentStatus, IncidentUpdate, Maintenance,
     NewIncident, NewMaintenance, NewUpdate, Store, Totals,

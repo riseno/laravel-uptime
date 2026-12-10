@@ -32,53 +32,39 @@
 //! last 24 hours, and the 7, 30 and 90 day uptimes add up the days of the last 7, 30 or 90 UTC
 //! days, today included. Percentages round down to two decimals, so 100% means no probe failed.
 
-pub mod api;
-pub mod badge;
-mod commands;
-mod component;
 mod config;
-#[cfg(feature = "database")]
-mod database;
-mod feed;
-#[cfg(feature = "spatie-health")]
-mod health;
+mod console;
 mod history;
 mod http;
-mod incident;
-mod maintenance;
-mod memory;
+mod models;
 mod notify;
-mod page;
-mod probe;
+mod probes;
 mod provider;
-mod publish;
 mod rules;
-mod status;
-mod store;
-mod tcp;
-mod tls;
+mod stores;
 mod uptime;
 
-pub use commands::{CheckCommand, IncidentCommand, MaintenanceCommand, PruneCommand};
-pub use component::Component;
 pub use config::UptimeConfig;
-#[cfg(feature = "database")]
-pub use database::DatabaseStore;
-pub use feed::feed;
-#[cfg(feature = "spatie-health")]
-pub use health::HealthProbe;
+pub use console::commands::{CheckCommand, IncidentCommand, MaintenanceCommand, PruneCommand};
+pub use console::publish::PublishCommand;
 pub use history::{Bar, Uptimes};
-pub use http::HttpProbe;
-pub use incident::{Incident, IncidentStatus, IncidentUpdate, NewIncident, NewUpdate};
-pub use maintenance::{Maintenance, NewMaintenance};
-pub use memory::MemoryStore;
+pub use http::feed::feed;
+pub use http::page::page;
+pub use http::{api, badge};
+pub use models::component::Component;
+pub use models::incident::{Incident, IncidentStatus, IncidentUpdate, NewIncident, NewUpdate};
+pub use models::maintenance::{Maintenance, NewMaintenance};
+pub use models::status::Status;
 pub use notify::{IncidentUpdated, StatusChanged, Subscriber};
-pub use page::page;
-pub use probe::{Outcome, Probe, Verdict};
+#[cfg(feature = "spatie-health")]
+pub use probes::health::HealthProbe;
+pub use probes::http::HttpProbe;
+pub use probes::probe::{Outcome, Probe, Verdict};
+pub use probes::tcp::TcpProbe;
+pub use probes::tls::TlsProbe;
 pub use provider::UptimeServiceProvider;
-pub use publish::PublishCommand;
-pub use status::Status;
-pub use store::{CheckResult, ComponentState, Day, Store, Totals};
-pub use tcp::TcpProbe;
-pub use tls::TlsProbe;
+#[cfg(feature = "database")]
+pub use stores::database::DatabaseStore;
+pub use stores::memory::MemoryStore;
+pub use stores::store::{CheckResult, ComponentState, Day, Store, Totals};
 pub use uptime::{ComponentSummary, Summary, Uptime};

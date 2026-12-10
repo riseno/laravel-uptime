@@ -5,7 +5,7 @@ use laravel::db::{self, FromRow, col, values};
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 
-use crate::store::day_of;
+use crate::stores::store::day_of;
 use crate::{
     CheckResult, ComponentState, Day, Incident, IncidentStatus, IncidentUpdate, Maintenance,
     NewIncident, NewMaintenance, NewUpdate, Status, Store, Totals,
