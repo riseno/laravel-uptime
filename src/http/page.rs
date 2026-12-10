@@ -9,7 +9,8 @@ use crate::{Incident, Maintenance, Status, Uptime, UptimeConfig};
 /// `GET {UPTIME_PATH}`: the status page, the `uptime::page` view.
 ///
 /// Override it, or one of its partials, with a file in `resources/views/vendor/uptime/`, as the
-/// README's "Overriding the page" shows, with the data it lists. Every view gets the same data.
+/// README's "Overriding the page" shows. Every view gets the same data, which
+/// [docs/api.md](https://github.com/riseno/laravel-uptime/blob/main/docs/api.md#view-data) lists.
 pub async fn page(uptime: Inject<Uptime>) -> laravel::Result<View> {
     let summary = uptime.summary().await?;
     Ok(view("uptime::page", data(&uptime, &summary)))

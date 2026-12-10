@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Reorganized the source into folders and rewrote the README; no API changes.
+
 ## 0.2.0
 
 - Supports `laravel-rust` 0.3.0, which replaced sqlx with its own drivers. laravel-uptime 0.1.x stays on `laravel-rust` 0.2.
