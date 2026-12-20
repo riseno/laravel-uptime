@@ -44,7 +44,7 @@ Every public item, with the configuration, routes, commands, views and tables. I
 
 | Feature | Adds |
 | --- | --- |
-| `database`, on by default | `DatabaseStore`, the default store, and the migrations of the `uptime_*` tables. laravel-rust 0.3.0's `database` builds only with a driver, which your app enables, such as `database-postgres` |
+| `database`, on by default | `DatabaseStore`, the default store, and the migrations of the `uptime_*` tables. laravel-rust 0.4.0's `database` builds only with a driver, which your app enables, such as `database-postgres` |
 | `spatie-health` | `HealthProbe`, which reads [spatie-laravel-health](https://crates.io/crates/spatie-laravel-health) 0.1.7's results |
 
 ## The provider
