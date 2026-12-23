@@ -8,13 +8,15 @@ Watch your services from the app you already run, and show what you find on a pa
 
 ## Requirements
 
-Rust 1.99 or newer and `laravel-rust` 0.4.0. For `laravel-rust` 0.3, use laravel-uptime 0.2.x; for 0.2, use 0.1.x. The default `database` feature needs your app's database driver, such as `laravel-rust`'s `database-postgres`.
+Rust 1.99 or newer and `laravel-rust` 0.5.0. For `laravel-rust` 0.4, use laravel-uptime 0.3.x; for 0.3, use 0.2.x; for 0.2, use 0.1.x. The default `database` feature needs your app's database driver, such as `laravel-rust`'s `database-postgres`.
 
 ## Install
 
 ```toml
-laravel-uptime = "0.3"
+laravel-uptime = "0.4"
 ```
+
+With the `spatie-health` feature, spatie-laravel-health accepts any `laravel-rust` from 0.3 up, so an older lockfile can keep `laravel-rust` 0.4.0 next to 0.5.0. If `Cargo.lock` still lists `laravel-rust` 0.4.0 after `cargo update -p laravel-rust`, run `cargo update -p laravel-rust@0.4.0 --precise 0.5.0`.
 
 ## At a glance
 
