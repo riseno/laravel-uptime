@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.5.0
+
+- Supports `laravel-rust` 0.7.0. laravel-uptime 0.4.x stays on `laravel-rust` 0.5. No API changes; nothing else was forced.
+- A write outside a transaction can still apply twice after a dropped connection, as described under 0.4.0.
+
 ## 0.4.0
 
 - Supports `laravel-rust` 0.5.0. laravel-uptime 0.3.x stays on `laravel-rust` 0.4. No API changes; nothing else was forced.
